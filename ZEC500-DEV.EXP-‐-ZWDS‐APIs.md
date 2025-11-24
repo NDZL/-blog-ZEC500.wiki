@@ -56,6 +56,31 @@ stateDiagram-v2
     Error --> Idle: recover_or_reinit
 ```
 
+
+@startuml
+skinparam state {
+  FontName Arial
+  FontSize 14
+  BackgroundColor #f8f8f8
+  BorderColor #444444
+  Shadowing false
+}
+
+title ZWDS Wireless Display Lifecycle
+
+[*] --> Init : start
+Init : INIT_DEV_SERVICE
+Init --> Scan : serviceReady\nSTART_WIRELESS_DISPLAY_SCAN
+Scan --> Connect : deviceChosen\nCONNECT_WIRELESS_DISPLAY
+Connect --> Connected : handshakeOK
+Connect --> Scan : fail / retry
+Connected : connection_established
+Connected --> Active : STOP_WIRELESS_DISPLAY_SCAN
+Active : secondary_ops
+Active --> Disconnect : userRequest
+Disconnect : DISCONNECT_WIRELESS_DISPLAY
+Disconnect --> [*] : resourcesFreed
+@enduml
 ---
 
 ## Sequence Diagram (Happy Path)
