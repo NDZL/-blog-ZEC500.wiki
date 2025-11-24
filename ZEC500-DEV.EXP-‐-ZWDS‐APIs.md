@@ -20,6 +20,12 @@ Wireless display experiences live or die by their connection lifecycle. The ZWDS
 
 ---
 
+## API Template
+
+- Intent + Pending intent for result  TO BE DEVELOPED
+
+---
+
 ## Expanded State Machine View
 
 Below is a more explicit (including failure branch) than the provided success-only flow.
