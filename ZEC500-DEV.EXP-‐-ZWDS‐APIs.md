@@ -1,6 +1,6 @@
 # Mastering the ZWDS Wireless Developers API: A Guided Calling Sequence
 
-Wireless display experiences live or die by their connection lifecycle. The ZWDS (Zebra Wireless Developer Service) API for Mavrick-class devices centers on a small but critical set of calls that must be orchestrated correctly to deliver a smooth “extend or mirror” secondary screen experience. This post walks through the canonical sequence, expands on each stage, and offers patterns, diagrams, and defensive practices you can adopt immediately.
+Wireless display experiences live or die by their connection lifecycle. The ZWDS (Zebra Wireless Developer Service) API for ZEC500 devices centers on a small but critical set of calls that must be orchestrated correctly to deliver a smooth “extend or mirror” secondary screen experience. This post walks through the canonical sequence, expands on each stage, and offers patterns, diagrams, and defensive practices you can adopt immediately.
 
 ---
 
