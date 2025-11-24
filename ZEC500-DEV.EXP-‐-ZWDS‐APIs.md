@@ -10,7 +10,7 @@ Wireless display experiences live or die by their connection lifecycle. The ZWDS
 
 | Step | API | Purpose | Key Outputs | Common Failure Modes | GitHub Reference |
 |------|-----|---------|-------------|----------------------|-------|
-| 1 | `INIT_DEV_SERVICE` | Bootstraps internal Zebra Wireless Developer Service objects, allocators, threads | Service/session handle | Misconfigured environment, missing permissions | https://tinyurl.com/2zn6px26 |
+| 1 | [`INIT_DEV_SERVICE`](https://github.com/NDZL/ZEC500-ZWDS-API-EXERCISER/blob/532853dd2ac34be840d33fa26569e7c9e669aff3/app/src/main/java/com/zebra/zwds/pocsampledev/MainActivity.java#L71) | Bootstraps internal Zebra Wireless Developer Service objects, allocators, threads | Service/session handle | Misconfigured environment, missing permissions | https://tinyurl.com/2zn6px26 |
 | 2 | `START_WIRELESS_DISPLAY_SCAN` | Enumerates nearby receiver endpoints | Async callbacks with device descriptors | Radio disabled, scan already in progress | https://tinyurl.com/59zb8kc6 |
 | 3 | `CONNECT_WIRELESS_DISPLAY` | Establishes transport channel to selected endpoint | Connection handle / state events | Timeouts, auth mismatch, target busy |
 | 4 | (Check state) | Poll or event-driven verification | Connected boolean / state machine transition | Handshake failure, encryption negotiation error |
