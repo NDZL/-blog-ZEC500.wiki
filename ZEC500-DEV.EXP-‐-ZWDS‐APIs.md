@@ -16,7 +16,7 @@ Wireless display experiences live or die by their connection lifecycle. The ZWDS
 | 4 | (Check state) | Poll or event-driven verification | Connected boolean / state machine transition | Handshake failure, encryption negotiation error |
 | 5 | [`STOP_WIRELESS_DISPLAY_SCAN`](https://github.com/NDZL/ZEC500-ZWDS-API-EXERCISER/blob/532853dd2ac34be840d33fa26569e7c9e669aff3/app/src/main/java/com/zebra/zwds/pocsampledev/MainActivity.java#L107) | Halts discovery to reduce RF + CPU load | Confirmation / scan flag cleared | Scan handle lost, race with connection failure |
 | 6 | (Secondary operations) | Rendering pipeline, data plane ops | Frame push / input injection | Latency spikes, QoS drops |
-| 7 | `DISCONNECT_WIRELESS_DISPLAY` | Tears down connection gracefully | Resource release | Forced disconnect, leakage on error path |
+| 7 | [`DISCONNECT_WIRELESS_DISPLAY`](https://github.com/NDZL/ZEC500-ZWDS-API-EXERCISER/blob/532853dd2ac34be840d33fa26569e7c9e669aff3/app/src/main/java/com/zebra/zwds/pocsampledev/MainActivity.java#L147) | Tears down connection gracefully | Resource release | Forced disconnect, leakage on error path |
 
 ---
 
