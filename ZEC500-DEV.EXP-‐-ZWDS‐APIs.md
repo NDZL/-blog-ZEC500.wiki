@@ -37,6 +37,7 @@ At first glance this looks straightforward; in production, subtle race condition
 ## Expanded State Machine View
 
 Below is a more explicit (including failure branch) than the provided success-only flow.
+`For brevity W._D. stands for WIRELESS_DISPLAY`
 
 ```mermaid
 stateDiagram-v2
@@ -48,11 +49,11 @@ stateDiagram-v2
 
     Connecting --> Connected: connection_established
     Connecting --> ScanFail: connection_failed
-    ScanFail --> Scanning: retry_scan? <br> START_W.D._SCAN
+    ScanFail --> Scanning: retry_scan? <br> START_W._D._SCAN
     ScanFail --> Error: abort
 
     Connected --> ActiveSession: STOP_W.D._SCAN <br> + secondary_ops_begin
-    ActiveSession --> Disconnecting: DISCONNECT_W.D.
+    ActiveSession --> Disconnecting: DISCONNECT_W._D.
     Disconnecting --> Idle: resources_freed
 
     Error --> Idle: recover_or_reinit
