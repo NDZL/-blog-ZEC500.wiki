@@ -1,6 +1,8 @@
-# Mastering the ZWDS Wireless Developers API: A Guided Calling Sequence
+# Mastering the ZWDS Wireless Display API: A Guided Calling Sequence
 
-Wireless display experiences live or die by their connection lifecycle. The ZWDS (Zebra Wireless Developer Service) API for ZEC500 devices centers on a small but critical set of calls that must be orchestrated correctly to deliver a smooth “extend or mirror” secondary screen experience. This post walks through the canonical sequence, expands on each stage, and offers patterns, diagrams, and defensive practices you can adopt immediately.
+Wireless display experiences live or die by their connection lifecycle. The ZWDS (Zebra Wireless Developer Service) API for Mavrick-class devices centers on a small but critical set of calls that must be orchestrated correctly to deliver a smooth “extend or mirror” secondary screen experience. This post walks through the canonical sequence, expands on each stage, and offers patterns, diagrams, and defensive practices you can adopt immediately.
+
+> Image Reference: ![image1](image1) — Base connection / disconnection flow.
 
 ---
 
@@ -41,16 +43,16 @@ stateDiagram-v2
     [*] --> Idle
 
     Idle --> Initializing: INIT_DEV_SERVICE
-    Initializing --> Scanning: START_WIRELESS_DISPLAY_SCAN
-    Scanning --> Connecting: CONNECT_WIRELESS_DISPLAY / target chosen
+    Initializing --> Scanning: START_W._D._SCAN
+    Scanning --> Connecting: CONNECT_W._D. <br> target chosen
 
     Connecting --> Connected: connection_established
     Connecting --> ScanFail: connection_failed
-    ScanFail --> Scanning: retry_scan? / START_WIRELESS_DISPLAY_SCAN
+    ScanFail --> Scanning: retry_scan? <br> START_W.D._SCAN
     ScanFail --> Error: abort
 
-    Connected --> ActiveSession: STOP_WIRELESS_DISPLAY_SCAN + secondary_ops_begin
-    ActiveSession --> Disconnecting: DISCONNECT_WIRELESS_DISPLAY
+    Connected --> ActiveSession: STOP_W.D._SCAN <br> + secondary_ops_begin
+    ActiveSession --> Disconnecting: DISCONNECT_W.D.
     Disconnecting --> Idle: resources_freed
 
     Error --> Idle: recover_or_reinit
