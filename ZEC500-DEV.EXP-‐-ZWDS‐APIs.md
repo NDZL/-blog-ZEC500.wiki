@@ -40,6 +40,14 @@ Below is a more explicit (including failure branch) than the provided success-on
 `For brevity W._D. stands for WIRELESS_DISPLAY`
 
 ```mermaid
+%%{init: {
+  "theme": "neutral",
+  "themeVariables": {
+    "primaryColor": "#E6F4FF",
+    "primaryBorderColor": "#1E3A8A",
+    "primaryTextColor": "#1E3A8A"
+  }
+}}%%
 stateDiagram-v2
     [*] --> Idle
 
