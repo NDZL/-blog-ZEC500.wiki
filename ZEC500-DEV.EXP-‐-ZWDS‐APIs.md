@@ -56,8 +56,8 @@ stateDiagram-v2
     Initializing --> Scanning: START_W._D._SCAN
     Scanning --> Connecting: CONNECT_W._D. <br> target chosen
 
-    Connecting --> Connected: connection_established
-    Connecting --> ScanFail: connection_failed
+    Connecting --> Connected: connection <br> established
+    Connecting --> ScanFail: connection <br> failed
     ScanFail --> Scanning: retry_scan? <br> START_W._D._SCAN
     ScanFail --> Error: abort
 
