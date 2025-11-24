@@ -2,7 +2,6 @@
 
 Wireless display experiences live or die by their connection lifecycle. The ZWDS (Zebra Wireless Developer Service) API for Mavrick-class devices centers on a small but critical set of calls that must be orchestrated correctly to deliver a smooth “extend or mirror” secondary screen experience. This post walks through the canonical sequence, expands on each stage, and offers patterns, diagrams, and defensive practices you can adopt immediately.
 
-> Image Reference: ![image1](image1) — Base connection / disconnection flow.
 
 ---
 
@@ -40,13 +39,15 @@ Below is a more explicit (including failure branch) than the provided success-on
 `For brevity W._D. stands for WIRELESS_DISPLAY`
 
 ```mermaid
-%%{init: {
-  "theme": "neutral",
-  "themeVariables": {
-    "primaryColor": "#E6F4FF",
+%%{init: { 
+  "theme": "neutral", 
+  "themeVariables": { 
+    "fontFamily": "Courier New, monospace",
+    "fontSize": "14px",
+    "primaryColor": "#9acd32",
     "primaryBorderColor": "#1E3A8A",
     "primaryTextColor": "#1E3A8A"
-  }
+  } 
 }}%%
 stateDiagram-v2
     [*] --> Idle
@@ -60,11 +61,11 @@ stateDiagram-v2
     ScanFail --> Scanning: retry_scan? <br> START_W._D._SCAN
     ScanFail --> Error: abort
 
-    Connected --> ActiveSession: STOP_W.D._SCAN <br> + secondary_ops_begin
+    Connected --> ActiveSession: STOP_W.D._SCAN <br> + business_logic_ops
     ActiveSession --> Disconnecting: DISCONNECT_W._D.
-    Disconnecting --> Idle: resources_freed
+    Disconnecting --> Idle: resources <br> freed
 
-    Error --> Idle: recover_or_reinit
+    Error --> Idle: recover <br> or <br> reinit
 ```
 
 ---
