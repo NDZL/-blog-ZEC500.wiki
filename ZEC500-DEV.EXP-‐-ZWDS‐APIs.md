@@ -7,23 +7,10 @@ Wireless display experiences live or die by their connection lifecycle. The ZWDS
 
 ## High-Level Lifecycle
 
-1. Initialize the underlying device/service context.
-2. Begin scanning for available wireless displays.
-3. Attempt a connection to a chosen target.
-4. Confirm the connection (or handle failure).
-5. Stop scanning once a connection is locked.
-6. Perform secondary-screen work (streaming, rendering, input relay).
-7. Disconnect cleanly, releasing resources.
 
-At first glance this looks straightforward; in production, subtle race conditions (multiple scan results, stale handles, intermittent signal, user cancellation) make disciplined sequencing essential.
-
----
-
-## Core API Calls (Happy Path)
-
-| Step | API | Purpose | Key Outputs | Common Failure Modes |
-|------|-----|---------|-------------|----------------------|
-| 1 | `INIT_DEV_SERVICE` | Bootstraps internal Zebra Wireless Developer Service objects, allocators, threads | Service/session handle | Misconfigured environment, missing permissions |
+| Step | API | Purpose | Key Outputs | Common Failure Modes | GitHub Reference |
+|------|-----|---------|-------------|----------------------|-------|
+| 1 | `INIT_DEV_SERVICE` | Bootstraps internal Zebra Wireless Developer Service objects, allocators, threads | Service/session handle | Misconfigured environment, missing permissions | https://tinyurl.com/2zn6px26 |
 | 2 | `START_WIRELESS_DISPLAY_SCAN` | Enumerates nearby receiver endpoints | Async callbacks with device descriptors | Radio disabled, scan already in progress |
 | 3 | `CONNECT_WIRELESS_DISPLAY` | Establishes transport channel to selected endpoint | Connection handle / state events | Timeouts, auth mismatch, target busy |
 | 4 | (Check state) | Poll or event-driven verification | Connected boolean / state machine transition | Handshake failure, encryption negotiation error |
