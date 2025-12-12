@@ -13,6 +13,10 @@ If the app calling the ZWDS APIs has not been allowed, an _Invalid Token/Caller_
 
 <img width="256" height="68" alt="image" src="https://github.com/user-attachments/assets/cf4a71bc-b056-46b2-9e85-fa21b811b8ac" />
 
+To enable the service binding, let a device administrator use Stagenow like this
+
+<img width="366" height="733" alt="image" src="https://github.com/user-attachments/assets/f93cb5a1-c393-41c7-85f0-6b66bf59486a" />
+
 
 
 
