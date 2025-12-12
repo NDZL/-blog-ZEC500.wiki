@@ -9,6 +9,11 @@ However, before diving into the APIs and their use cases, let's examine the ZWDS
 
 The security feature is enabled by default, meaning that unless it is manually disabled, any third-party app that wants to interact with the ZWDS needs to be allowed by means of the Zebra MX Access Manager.
 
+If the app calling the ZWDS APIs has not been allowed, an _Invalid Token/Caller_ error message is returned.
+
+<img width="256" height="68" alt="image" src="https://github.com/user-attachments/assets/cf4a71bc-b056-46b2-9e85-fa21b811b8ac" />
+
+
 
 
 
