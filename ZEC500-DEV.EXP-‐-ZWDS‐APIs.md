@@ -5,7 +5,7 @@ Wireless display experiences live or die by their connection lifecycle. The ZWDS
 
 ---
 
-## High-Level Lifecycle
+## High-Level Lifecycle  (=> GITHUB LINKS TO BE UPDATED)
 
 
 | Step | API | Purpose | Key Outputs | Common Failure Modes |
