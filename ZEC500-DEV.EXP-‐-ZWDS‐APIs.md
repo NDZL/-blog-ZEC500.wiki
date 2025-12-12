@@ -1,6 +1,15 @@
-# Mastering the ZWDS Wireless Display API: A Guided Calling Sequence
+# Mastering the ZWDS Wireless Display API
 
 Wireless display experiences live or die by their connection lifecycle. The ZWDS (Zebra Wireless Developer Service) API for ZEC500-class devices centers on a small but critical set of calls that must be orchestrated correctly to deliver a smooth “extended” secondary screen experience. This post walks through the canonical sequence, expands on each stage, and offers patterns, diagrams, and defensive practices you can adopt immediately.
+
+---
+
+## Security
+However, before diving into the APIs and their use cases, let's examine the ZWDS security feature. We wanted to implement a robust version of the wireless developer service, so, by design, ZWDS can only be invoked by administrator-enabled, previously allowed applications. This is a common paradigm for several Zebra services. 
+
+The security feature is enabled by default, meaning that unless it is manually disabled, any third-party app that wants to interact with the ZWDS needs to be allowed by means of the Zebra MX Access Manager.
+
+
 
 
 ---
