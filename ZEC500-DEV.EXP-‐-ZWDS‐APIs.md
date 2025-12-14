@@ -3,8 +3,8 @@
 Wireless display experiences live or die by their connection lifecycle. The ZWDS (Zebra Wireless Developer Service) API for ZEC500-class devices centers on a small but critical set of calls that must be orchestrated correctly to deliver a smooth “extended” secondary screen experience. This post walks through the canonical sequence, expands on each stage, and offers patterns, diagrams, and defensive practices you can adopt immediately.
 
 I'll provide developers with two sample projects:
-- the first is simpler and exercises ZWDS APIs separately, so that you must invoke the single APIs by pressing buttons in the guided sequence.
-- the second is workflow oriented and showcases the _tap to pair_ and _scan to pair_ use cases.
+- The first is simpler and exercises ZWDS APIs separately, so that you must invoke the single APIs by pressing buttons in the guided sequence. This project is found in the "all-API" module.
+- The second is workflow-oriented and showcases the _tap to pair_ and _scan to pair_ use cases. This project is in the "workflow" module.
 
 ---
 
