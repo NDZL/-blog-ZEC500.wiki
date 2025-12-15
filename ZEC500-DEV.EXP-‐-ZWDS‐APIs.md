@@ -65,55 +65,32 @@ Below is a more explicit (including failure branch) than the provided success-on
 stateDiagram-v2
     direction LR
 
-    [*] --> Initializing
-    Initializing: INIT_DEV_SERVICE
-    Initializing --> Initialized: Success
-    note right of Initializing
-        <b>Key Outputs:</b> Service/session handle
-        <b>Failure Modes:</b> Misconfigured environment, missing permissions
-    end note
-    Initializing --> [*]: Failure
+    [*] --> Idle
+    Idle --> Initialized : INIT_DEV_SERVICE
 
-    Initialized --> Scanning: START_WIRELESS_DISPLAY_SCAN
-    note right of Scanning
-        <b>Failure Modes:</b> Radio disabled, scan already in progress
-    end note
-    
-    Scanning --> Connecting: GET_AVAILABLE_DISPLAYS / CONNECT_WIRELESS_DISPLAY
-    note on connecting
-        <b>GET_AVAILABLE_DISPLAYS Outputs:</b> List of displays
-        <b>GET_AVAILABLE_DISPLAYS Failures:</b> No display available
-        <b>CONNECT_WIRELESS_DISPLAY Outputs:</b> Connection handle / state events
-        <b>CONNECT_WIRELESS_DISPLAY Failures:</b> Timeouts, auth mismatch, target busy
-    end note
-    
-    Connecting --> Connected: Success
-    Connecting --> Scanning: Failure
+    Initialized --> Scanning : START_WIRELESS_DISPLAY_SCAN
+    Initialized --> Idle : DEINIT_DEV_SERVICE
 
-    state Connected {
+    state Scanning {
         direction LR
-        [*] --> InUse
-        InUse --> InUse: GET_STATUS
-        note right of InUse
-            <b>Purpose:</b> Optional poll for connection status
-            <b>Outputs:</b> Connection status flag and address
-            <b>Failures:</b> Handshake failure, encryption negotiation error
-        end note
-        InUse: User/3rd party apps consume the connection
+        [*] --> Discovery : GET_AVAILABLE_DISPLAYS
+        Discovery --> Selection : Displays found
     }
+
+    Scanning --> Connecting : CONNECT_WIRELESS_DISPLAY
     
-    Connected --> Initialized: STOP_WIRELESS_DISPLAY_SCAN
-    Connected --> Disconnecting: DISCONNECT_WIRELESS_DISPLAY
-    note left of Disconnecting
-        <b>Purpose:</b> Tears down connection gracefully
-        <b>Outputs:</b> Resource release
-        <b>Failures:</b> Forced disconnect, leakage on error path
+    Connecting --> Streaming : Connection Succeeded
+    note on link
+        Connection handle created
+        STOP_WIRELESS_DISPLAY_SCAN can be called
     end note
+    
+    Connecting --> Scanning : Connection Failed (Timeout, Auth Error)
 
-    Disconnecting --> Initialized: Success
+    Streaming --> Streaming : GET_STATUS (Poll)
+    Streaming --> Disconnecting : DISCONNECT_WIRELESS_DISPLAY
 
-    Initialized --> Deinitializing: DEINIT_DEV_SERVICE
-    Deinitializing --> [*]: Done
+    Disconnecting --> Initialized : Disconnect Complete
 ```
 
 
