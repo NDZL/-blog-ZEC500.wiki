@@ -32,7 +32,7 @@ Once the binding has been granted, any ZWDS API call must include a _token_, gen
 
 ---
 
-## High-Level Lifecycle  (=> GITHUB LINKS TO BE UPDATED)
+## High-Level Lifecycle (Success-only flow) (=> GITHUB LINKS TO BE UPDATED)
 
 
 | Step | API | Purpose | Key Outputs | Common Failure Modes |
