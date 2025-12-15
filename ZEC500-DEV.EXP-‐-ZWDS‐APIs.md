@@ -100,7 +100,7 @@ stateDiagram-v2
 ```
 
 The key steps to work with these APIs are summarized in the following lines:
-- Initialize the service and start the display search
+- Initialize the service and START_WIRELESS_DISPLAY_SCAN search
 - Collect the available displays by calling the GET_AVAILABLE_DISPLAYS periodically
   - Each returned item includes an available WIFI MAC ADDRESS and a DISPLAY NAME.
   - To connect to a specific display, the Connect API needs the WIFI MAC ADDRESS; however, users want to select a display by their NAME.
