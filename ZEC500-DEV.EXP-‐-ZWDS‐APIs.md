@@ -106,7 +106,7 @@ The key steps to work with these APIs are summarized in the following lines:
   - To connect to a specific display, the Connect API needs the WIFI MAC ADDRESS; however, users want to select a display by their NAME.
   - Your business logic needs to allow for a display NAME entry/scan, then you'll need to match such a NAME to its WIFI MAC ADDRESS.
 
-   Here is an example of target display to connect, showing a QRCode of the display name. That QRCode will be scanned by the connecting app, which in turn will finally invoke the CONNECT API to complete the wireless connection.
+   Refer to e.g. [`this ZEC500 sample code`](https://github.com/ZebraDevs/ZEC500-DEV-UG-SampleApp) to show a QRCode of the target display name. That QRCode will be scanned by the connecting app, which in turn will finally invoke the CONNECT_WIRELESS_DISPLAY API to complete the wireless connection.
 
 
 
