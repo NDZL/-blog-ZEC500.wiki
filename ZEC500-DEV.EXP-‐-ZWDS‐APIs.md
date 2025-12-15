@@ -62,8 +62,17 @@ Below is a more explicit (including failure branch) than the provided success-on
 
 
 ```mermaid
+%%{init: { 
+  "theme": "neutral", 
+  "themeVariables": { 
+    "fontFamily": "Courier New, monospace",
+    "fontSize": "14px",
+    "primaryColor": "#9acd32",
+    "primaryBorderColor": "#1E3A8A",
+    "primaryTextColor": "#1E3A8A"
+  } 
+}}%%
 stateDiagram-v2
-    direction TD
 
     [*] --> Idle
     Idle --> Initialized : INIT_DEV_SERVICE
