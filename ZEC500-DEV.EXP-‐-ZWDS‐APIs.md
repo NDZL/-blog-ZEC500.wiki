@@ -94,10 +94,10 @@ stateDiagram-v2
         STOP_WIRELESS_D._SCAN can be called
     end note
     
-    Connecting --> Scanning : Connection Failed (Timeout, Auth Error)
+    Connecting --> Scanning : Connection Failed
 
     Streaming --> Streaming : GET_STATUS (Poll)
-    Streaming --> Disconnecting : DISCONNECT_WIRELESS_DISPLAY
+    Streaming --> Disconnecting : DISCONNECT_WIRELESS_DISP.
 
     Disconnecting --> Initialized : Disconnect Complete
 ```
