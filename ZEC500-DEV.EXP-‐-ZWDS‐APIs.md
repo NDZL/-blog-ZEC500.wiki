@@ -77,7 +77,7 @@ stateDiagram-v2
     [*] --> Idle
     Idle --> Initialized : INIT_DEV_SERVICE
 
-    Initialized --> Scanning : START_WIRELESS_DISPLAY_SCAN
+    Initialized --> Scanning : START_WIRELESS_D._SCAN
     Initialized --> Idle : DEINIT_DEV_SERVICE
 
     state Scanning {
@@ -91,7 +91,7 @@ stateDiagram-v2
     Connecting --> Streaming : Connection Succeeded
     note right of Connecting
         Connection handle created
-        STOP_WIRELESS_DISPLAY_SCAN can be called
+        STOP_WIRELESS_D._SCAN can be called
     end note
     
     Connecting --> Scanning : Connection Failed (Timeout, Auth Error)
@@ -104,35 +104,6 @@ stateDiagram-v2
 
 
 
-```mermaid
-%%{init: { 
-  "theme": "neutral", 
-  "themeVariables": { 
-    "fontFamily": "Courier New, monospace",
-    "fontSize": "14px",
-    "primaryColor": "#9acd32",
-    "primaryBorderColor": "#1E3A8A",
-    "primaryTextColor": "#1E3A8A"
-  } 
-}}%%
-stateDiagram-v2
-    [*] --> Idle
-
-    Idle --> Initializing: INIT_DEV_SERVICE
-    Initializing --> Scanning: START_W._D._SCAN
-    Scanning --> Connecting: CONNECT_W._D. <br> target chosen
-
-    Connecting --> Connected: connection <br> established
-    Connecting --> ScanFail: connection <br> failed
-    ScanFail --> Scanning: retry_scan? <br> START_W._D._SCAN
-    ScanFail --> Error: abort
-
-    Connected --> ActiveSession: STOP_W.D._SCAN <br> + business_logic_ops
-    ActiveSession --> Disconnecting: DISCONNECT_W._D.
-    Disconnecting --> Idle: resources <br> freed
-
-    Error --> Idle: recover <br> or <br> reinit
-```
 
 ---
 
