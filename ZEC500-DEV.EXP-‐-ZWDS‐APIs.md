@@ -63,36 +63,34 @@ Below is a more explicit (including failure branch) than the provided success-on
 
 ```mermaid
 stateDiagram-v2
-    direction LR
+    direction TD
 
     [*] --> Idle
-
-    state "Service Off" as Idle
-    state "Service Ready" as Initialized
-    state "Searching for Displays" as Scanning
-    state "Handshaking" as Connecting
-    state "Display Active" as Streaming
-    state "Shutting Down" as Disconnecting
-
     Idle --> Initialized : INIT_DEV_SERVICE
-    Initialized --> Idle : DEINIT_DEV_SERVICE
 
     Initialized --> Scanning : START_WIRELESS_DISPLAY_SCAN
+    Initialized --> Idle : DEINIT_DEV_SERVICE
 
-    Scanning --> Connecting : User selects display\nCONNECT_WIRELESS_DISPLAY
-    Scanning --> Initialized : STOP_WIRELESS_DISPLAY_SCAN (Cancel)
+    state Scanning {
+        direction LR
+        [*] --> Discovery : GET_AVAILABLE_DISPLAYS
+        Discovery --> Selection : Displays found
+    }
 
+    Scanning --> Connecting : CONNECT_WIRELESS_DISPLAY
+    
+    Connecting --> Streaming : Connection Succeeded
     note right of Connecting
-        <b>Connection Outputs:</b><br/>Connection Handle<br/><br/>
-        <b>Common Failures:</b><br/>Timeout, Auth Mismatch,<br/>Target Busy
+        Connection handle created
+        STOP_WIRELESS_DISPLAY_SCAN can be called
     end note
-    Connecting --> Streaming : Succeeded
-    Connecting --> Scanning : Failed
+    
+    Connecting --> Scanning : Connection Failed (Timeout, Auth Error)
 
     Streaming --> Streaming : GET_STATUS (Poll)
     Streaming --> Disconnecting : DISCONNECT_WIRELESS_DISPLAY
 
-    Disconnecting --> Initialized : Graceful disconnect
+    Disconnecting --> Initialized : Disconnect Complete
 ```
 
 
