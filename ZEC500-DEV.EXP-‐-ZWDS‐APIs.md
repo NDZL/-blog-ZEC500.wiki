@@ -127,11 +127,11 @@ ZWDS APIs follow a common pattern that is explained in the following lines.
 Let's take the `START_WIRELESS_DISPLAY_SCAN` API as an example.
 Also, let's compare that API documentation 
 
-<img width="330" height="380" alt="image" src="https://github.com/user-attachments/assets/7892bd2b-e7ed-4eca-91a9-bbf9f9d046d6" /> 
+<img width="430" height="480" alt="image" src="https://github.com/user-attachments/assets/7892bd2b-e7ed-4eca-91a9-bbf9f9d046d6" /> <img width="310" height="190" alt="image" src="https://github.com/user-attachments/assets/a5657add-c351-478b-ae4d-a2023a3dde6f" />
 
 with the actual code implementation 
 
- <img width="310" height="190" alt="image" src="https://github.com/user-attachments/assets/a5657add-c351-478b-ae4d-a2023a3dde6f" />
+ 
 
 
 
