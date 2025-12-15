@@ -41,10 +41,11 @@ Once the binding has been granted, any ZWDS API call must include a _token_, gen
 | 2 | [`START_WIRELESS_DISPLAY_SCAN`](https://github.com/NDZL/ZEC500-ZWDS-API-EXERCISER/blob/532853dd2ac34be840d33fa26569e7c9e669aff3/app/src/main/java/com/zebra/zwds/pocsampledev/MainActivity.java#L91) | Searches the surrounding environment for connectable displays | --- | Radio disabled, scan already in progress |
 | 3 | [`GET_AVAILABLE_DISPLAYS`](XXX) | Enumerates nearby receiver endpoints | A list of available displays and the related metadata (e.g. Device name and Address) | No actual display is available |
 | 4 | [`CONNECT_WIRELESS_DISPLAY`](https://github.com/NDZL/ZEC500-ZWDS-API-EXERCISER/blob/532853dd2ac34be840d33fa26569e7c9e669aff3/app/src/main/java/com/zebra/zwds/pocsampledev/MainActivity.java#L123) | Establishes transport channel to selected endpoint, among those listed at point #3 | Connection handle / state events | Timeouts, auth mismatch, target busy |
-| 5 | (Check state) | Poll or event-driven verification | Connected boolean / state machine transition | Handshake failure, encryption negotiation error |
-| 6 | [`STOP_WIRELESS_DISPLAY_SCAN`](https://github.com/NDZL/ZEC500-ZWDS-API-EXERCISER/blob/532853dd2ac34be840d33fa26569e7c9e669aff3/app/src/main/java/com/zebra/zwds/pocsampledev/MainActivity.java#L107) | Halts discovery to reduce RF + CPU load | Scan cleared | Scan handle lost, race with connection failure |
-| 7 | (Secondary operations) | Rendering pipeline, data plane ops | Frame push / input injection | Latency spikes, QoS drops |
-| 8 | [`DISCONNECT_WIRELESS_DISPLAY`](https://github.com/NDZL/ZEC500-ZWDS-API-EXERCISER/blob/532853dd2ac34be840d33fa26569e7c9e669aff3/app/src/main/java/com/zebra/zwds/pocsampledev/MainActivity.java#L147) | Tears down connection gracefully | Resource release | Forced disconnect, leakage on error path |
+| 5 | [`STOP_WIRELESS_DISPLAY_SCAN`](https://github.com/NDZL/ZEC500-ZWDS-API-EXERCISER/blob/532853dd2ac34be840d33fa26569e7c9e669aff3/app/src/main/java/com/zebra/zwds/pocsampledev/MainActivity.java#L107) | Halts discovery to reduce RF + CPU load | Scan cleared | Scan handle lost, race with connection failure |
+| 6 | `GET_STATUS` | Optional poll connection status | Connection status flag and address are returned | Handshake failure, encryption negotiation error|
+| - | User/3rd party apps consume the wireless display connection | --- | --- | Latency spikes, QoS drops |
+| 7 | [`DISCONNECT_WIRELESS_DISPLAY`](https://github.com/NDZL/ZEC500-ZWDS-API-EXERCISER/blob/532853dd2ac34be840d33fa26569e7c9e669aff3/app/src/main/java/com/zebra/zwds/pocsampledev/MainActivity.java#L147) | Tears down connection gracefully | Resource release | Forced disconnect, leakage on error path |
+| 8 | [`DEINIT_DEV_SERVICE`](yyy) | Service is uninitialized | --- | --- |
 
 ---
 
