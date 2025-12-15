@@ -108,7 +108,9 @@ The key steps to work with these APIs are summarized in the following lines:
 
    Refer to e.g. [`this ZEC500 sample code`](https://github.com/ZebraDevs/ZEC500-DEV-UG-SampleApp) to show a QRCode of the target display name. That QRCode will be scanned by the connecting app, which in turn will finally invoke the CONNECT_WIRELESS_DISPLAY API to complete the wireless connection.
 
-
+- Before further proceeding, it's advised to STOP_WIRELESS_DISPLAY_SCAN, to save battery energy.
+- Eventually, invoke CONNECT_WIRELESS_DISPLAY by explicitly passing the `intent.putExtra("DEVICE_ID", deviceAddress);` found above and chose by the user.
+- Finally manage the release of the above resources.
 
 ---
 ## API Template
