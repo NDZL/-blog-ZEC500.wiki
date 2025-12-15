@@ -111,7 +111,14 @@ The key steps to work with these APIs are summarized in the following lines:
 - Before further proceeding, it's advised to STOP_WIRELESS_DISPLAY_SCAN, to save battery energy.
 - Eventually, invoke CONNECT_WIRELESS_DISPLAY by explicitly passing the `intent.putExtra("DEVICE_ID", deviceAddress);` found above and chose by the user.
   The CONNECT_WIRELESS_DISPLAY succeeds only if the target display properties `canConnect` and `isAvailable` are both `true`
-- Finally manage the release of the above resources.
+- Finally, manage the release of the above resources.
+
+
+---
+
+## Wireless Display Change Broadcasters
+The additional API `WIRELESS_DISPLAY_CALLBACK` can optionally be used to register/unregister for receiving ZEC500 wireless display changes by the 3rd party app
+
 
 ---
 ## API Template
