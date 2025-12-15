@@ -119,30 +119,25 @@ sequenceDiagram
 
     rect rgb(235, 245, 255)
         App->>Service: 1. INIT_DEV_SERVICE()
-        note right of App: Bootstraps the service.<br/><b>Output:</b> Service Handle<br/><b>Fails if:</b> Misconfigured env, no permissions.
         Service-->>App: serviceHandle
     end
 
     rect rgb(235, 255, 240)
         App->>Service: 2. START_WIRELESS_DISPLAY_SCAN()
-        note right of App: Searches for connectable displays.<br/><b>Fails if:</b> Radio off, scan in progress.
         Service->>Radio: beginScan()
         
         Radio-->>Service: onDevicesFound(displayList)
-        note left of Service: 3. GET_AVAILABLE_DISPLAYS<br/>(via callback)
         Service-->>App: onScanResult(displayList)
     end
 
     rect rgb(255, 245, 235)
         App->>Service: 4. CONNECT_WIRELESS_DISPLAY(targetDevice)
-        note right of App: Establishes transport channel.<br/><b>Output:</b> Connection Handle, State Events<br/><b>Fails if:</b> Timeout, auth mismatch, target busy.
         Service->>Display: negotiateTransport()
         Display-->>Service: handshakeOK()
         Service-->>App: onConnectionEstablished(connectionHandle)
     end
     
     App->>Service: 5. STOP_WIRELESS_DISPLAY_SCAN()
-    note right of App: Halts discovery to reduce RF/CPU load.
     Service->>Radio: endScan()
     Service-->>App: onScanStopped()
 
@@ -150,20 +145,17 @@ sequenceDiagram
         App->>Service: 6. GET_STATUS() (Optional Poll)
         Service-->>App: connectionStatus
         
-        note over App, Display: User/3rd party apps consume the connection.<br/>(e.g., streaming frames, sending input)
         App->>Display: frameStream
     end
 
     rect rgb(255, 240, 240)
         App->>Service: 7. DISCONNECT_WIRELESS_DISPLAY()
-        note right of App: Tears down connection gracefully.<br/><b>Fails if:</b> Forced disconnect, resource leak.
         Service->>Display: closeChannel()
         Display-->>Service: channelClosed()
         Service-->>App: onDisconnected()
     end
 
     App->>Service: 8. DEINIT_DEV_SERVICE()
-    note right of App: Service is uninitialized.
     Service-->>App: serviceDeinitialized
 ```
 
