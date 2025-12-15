@@ -129,6 +129,15 @@ Also, let's compare that API documentation with the actual code implementation
 
 <img width="400" height="450" alt="image" src="https://github.com/user-attachments/assets/7892bd2b-e7ed-4eca-91a9-bbf9f9d046d6" /> <img width="410" height="290" alt="image" src="https://github.com/user-attachments/assets/a5657add-c351-478b-ae4d-a2023a3dde6f" />
 
+- The API defines the Intent action (e.g. `new Intent("com.zebra.wirelessdeveloperservice.action.START_WIRELESS_DISPLAY_SCAN");`)
+- The target package name is always `intent.setPackage(WIRELESS_DEV_SERVICE_PACKAGE);`, where `WIRELESS_DEV_SERVICE_PACKAGE = "com.zebra.wirelessdeveloperservice";`
+- Then define the result that will be returned, as a pending intent
+
+  <img width="603" height="138" alt="image" src="https://github.com/user-attachments/assets/939e686a-78c0-4fee-b0b8-2f1bc78414a6" />
+- Manage the secure token, if needed, as explained at the beginning of this blog
+   <img width="604" height="80" alt="image" src="https://github.com/user-attachments/assets/bab06b0c-cca7-4c0d-9d9c-8054fb2a65b7" />
+
+
 
 
  
