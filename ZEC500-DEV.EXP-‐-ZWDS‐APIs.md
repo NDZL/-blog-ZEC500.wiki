@@ -167,7 +167,6 @@ sequenceDiagram
         DevService-->>UserApp: Connection status flag and address
         deactivate DevService
         
-        UserApp->>WirelessDisplay: (e.g. Stream video frames)
     end
 
     rect rgb(240, 240, 240)
@@ -187,37 +186,6 @@ sequenceDiagram
         DevService-->>UserApp: Service uninitialized
         deactivate DevService
     end
-```
-
-```mermaid
-sequenceDiagram
-    participant App
-    participant Service as ZWDS (Zebra Wireless Developer Service)
-    participant Radio as Radio Layer
-    participant Display as Wireless Display
-
-    App->>Service: INIT_DEV_SERVICE()
-    Service-->>App: serviceHandle
-
-    App->>Service: START_WIRELESS_DISPLAY_SCAN()
-    Service->>Radio: beginScan()
-    Radio-->>Service: scanResult(list)
-    Service-->>App: onScanResult(devices)
-
-    App->>Service: CONNECT_WIRELESS_DISPLAY(targetId)
-    Service->>Display: negotiateTransport()
-    Display-->>Service: handshakeOK
-    Service-->>App: onConnectionEstablished()
-
-    App->>Service: STOP_WIRELESS_DISPLAY_SCAN()
-    Service-->>App: scanStopped
-
-    App->>Service: pushSecondaryFrames(frameStream)
-    App->>Service: sendInputEvents(...)
-
-    App->>Service: DISCONNECT_WIRELESS_DISPLAY()
-    Service->>Display: closeChannel()
-    Service-->>App: disconnected
 ```
 
 ---
