@@ -17,7 +17,8 @@ If the app calling the ZWDS APIs has not been allowed, an _Invalid Token/Caller_
 
 <img width="256" height="68" alt="image" src="https://github.com/user-attachments/assets/cf4a71bc-b056-46b2-9e85-fa21b811b8ac" />
 
-To enable the service binding, let a device administrator use Stagenow like this
+To enable the service binding, let a device administrator use Stagenow like this:
+- Work with an instance of the Access Manager
 - Service Access Action: "Allow Binding to Service"
 - Service Identifier: "delegation-zebra-zwds-api-secure-access-config"
 
