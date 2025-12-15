@@ -112,51 +112,81 @@ stateDiagram-v2
 
 ```mermaid
 sequenceDiagram
-    participant App as 3rd Party App
-    participant Service as ZWDS API
-    participant Radio as Radio Layer
-    participant Display as Wireless Display
+    participant UserApp
+    participant DevService as Developer Service
+    participant RadioLayer as OS/Radio Layer
+    participant WirelessDisplay
 
-    rect rgb(235, 245, 255)
-        App->>Service: 1. INIT_DEV_SERVICE()
-        Service-->>App: serviceHandle
+    rect rgb(240, 240, 240)
+        UserApp->>DevService: INIT_DEV_SERVICE()
+        activate DevService
+        DevService-->>UserApp: Service/session handle
+        deactivate DevService
     end
 
-    rect rgb(235, 255, 240)
-        App->>Service: 2. START_WIRELESS_DISPLAY_SCAN()
-        Service->>Radio: beginScan()
+    rect rgb(240, 240, 240)
+        UserApp->>DevService: START_WIRELESS_DISPLAY_SCAN()
+        activate DevService
+        DevService->>RadioLayer: BeginScan()
+        activate RadioLayer
+        RadioLayer-->>DevService: DiscoveredDevice(s)
+        deactivate RadioLayer
+        deactivate DevService
         
-        Radio-->>Service: onDevicesFound(displayList)
-        Service-->>App: onScanResult(displayList)
+        UserApp->>DevService: GET_AVAILABLE_DISPLAYS()
+        activate DevService
+        DevService-->>UserApp: List of available displays
+        deactivate DevService
     end
 
-    rect rgb(255, 245, 235)
-        App->>Service: 4. CONNECT_WIRELESS_DISPLAY(targetDevice)
-        Service->>Display: negotiateTransport()
-        Display-->>Service: handshakeOK()
-        Service-->>App: onConnectionEstablished(connectionHandle)
+    rect rgb(240, 240, 240)
+        UserApp->>DevService: CONNECT_WIRELESS_DISPLAY(selected_display)
+        activate DevService
+        DevService->>WirelessDisplay: Establish Connection()
+        activate WirelessDisplay
+        WirelessDisplay-->>DevService: Connection ACK
+        deactivate WirelessDisplay
+        DevService-->>UserApp: Connection handle / state events
+        deactivate DevService
     end
-    
-    App->>Service: 5. STOP_WIRELESS_DISPLAY_SCAN()
-    Service->>Radio: endScan()
-    Service-->>App: onScanStopped()
 
-    loop Active Connection
-        App->>Service: 6. GET_STATUS() (Optional Poll)
-        Service-->>App: connectionStatus
+    rect rgb(240, 240, 240)
+        UserApp->>DevService: STOP_WIRELESS_DISPLAY_SCAN()
+        activate DevService
+        DevService->>RadioLayer: HaltScan()
+        activate RadioLayer
+        RadioLayer-->>DevService: Scan Cleared ACK
+        deactivate RadioLayer
+        DevService-->>UserApp: Scan cleared
+        deactivate DevService
+    end
+
+    loop Active Session
+        UserApp->>DevService: GET_STATUS()
+        activate DevService
+        DevService-->>UserApp: Connection status flag and address
+        deactivate DevService
         
-        App->>Display: frameStream
+        UserApp->>WirelessDisplay: (e.g. Stream video frames)
     end
 
-    rect rgb(255, 240, 240)
-        App->>Service: 7. DISCONNECT_WIRELESS_DISPLAY()
-        Service->>Display: closeChannel()
-        Display-->>Service: channelClosed()
-        Service-->>App: onDisconnected()
+    rect rgb(240, 240, 240)
+        UserApp->>DevService: DISCONNECT_WIRELESS_DISPLAY()
+        activate DevService
+        DevService->>WirelessDisplay: Close Connection()
+        activate WirelessDisplay
+        WirelessDisplay-->>DevService: Disconnect ACK
+        deactivate WirelessDisplay
+        DevService-->>UserApp: Resource release confirmation
+        deactivate DevService
     end
 
-    App->>Service: 8. DEINIT_DEV_SERVICE()
-    Service-->>App: serviceDeinitialized
+    rect rgb(240, 240, 240)
+        UserApp->>DevService: DEINIT_DEV_SERVICE()
+        activate DevService
+        DevService-->>UserApp: Service uninitialized
+        deactivate DevService
+    end
 ```
 
 ```mermaid
