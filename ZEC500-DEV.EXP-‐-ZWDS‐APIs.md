@@ -115,7 +115,9 @@ The key steps to work with these APIs are summarized in the following lines:
 ---
 
 ## Wireless Display Change Broadcasters
-The additional API `WIRELESS_DISPLAY_CALLBACK` can optionally be used to register/unregister for receiving ZEC500 wireless display changes by the 3rd party app
+The additional API [`WIRELESS_DISPLAY_CALLBACK (ON)`](https://github.com/NDZL/ZEC500-ZWDS-API-EXERCISER/blob/f499f5019d94e03ec90ff9384e252d945d19132d/all-APIs/src/main/java/com/zebra/pocsampledev/MainActivity.java#L309) can optionally be used to register for receiving ZEC500 wireless display changes by the 3rd party app.
+
+To Unregister, use [`WIRELESS_DISPLAY_CALLBACK (OFF)`](https://github.com/NDZL/ZEC500-ZWDS-API-EXERCISER/blob/f499f5019d94e03ec90ff9384e252d945d19132d/all-APIs/src/main/java/com/zebra/pocsampledev/MainActivity.java#L338)
 
 
 ---
