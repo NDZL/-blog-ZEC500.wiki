@@ -9,7 +9,7 @@ I'll provide developers with two sample projects:
 ---
 
 ## Security
-However, before diving into the APIs and their use cases, let's examine the ZWDS security feature. We wanted to implement a robust version of the wireless developer service, so, by design, ZWDS can only be invoked by administrator-enabled, previously allowed applications. This is a common paradigm for several Zebra services. 
+However, before diving into the APIs and their use cases, let's examine the ZWDS security feature. We wanted to implement a robust version of the wireless developer service, so, by design, ZWDS can only be invoked by administrator-enabled devices. This is a common paradigm for several Zebra services. 
 
 The security feature is enabled by default, meaning that unless it is manually disabled, any third-party app that wants to interact with the ZWDS needs to be allowed by means of the Zebra MX Access Manager.
 
