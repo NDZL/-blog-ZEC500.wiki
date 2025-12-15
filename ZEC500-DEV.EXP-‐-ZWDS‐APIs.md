@@ -66,31 +66,33 @@ stateDiagram-v2
     direction LR
 
     [*] --> Idle
-    Idle --> Initialized : INIT_DEV_SERVICE
 
-    Initialized --> Scanning : START_WIRELESS_DISPLAY_SCAN
+    state "Service Off" as Idle
+    state "Service Ready" as Initialized
+    state "Searching for Displays" as Scanning
+    state "Handshaking" as Connecting
+    state "Display Active" as Streaming
+    state "Shutting Down" as Disconnecting
+
+    Idle --> Initialized : INIT_DEV_SERVICE
     Initialized --> Idle : DEINIT_DEV_SERVICE
 
-    state Scanning {
-        direction LR
-        [*] --> Discovery : GET_AVAILABLE_DISPLAYS
-        Discovery --> Selection : Displays found
-    }
+    Initialized --> Scanning : START_WIRELESS_DISPLAY_SCAN
 
-    Scanning --> Connecting : CONNECT_WIRELESS_DISPLAY
-    
-    Connecting --> Streaming : Connection Succeeded
-    note on link
-        Connection handle created
-        STOP_WIRELESS_DISPLAY_SCAN can be called
+    Scanning --> Connecting : User selects display\nCONNECT_WIRELESS_DISPLAY
+    Scanning --> Initialized : STOP_WIRELESS_DISPLAY_SCAN (Cancel)
+
+    note right of Connecting
+        <b>Connection Outputs:</b><br/>Connection Handle<br/><br/>
+        <b>Common Failures:</b><br/>Timeout, Auth Mismatch,<br/>Target Busy
     end note
-    
-    Connecting --> Scanning : Connection Failed (Timeout, Auth Error)
+    Connecting --> Streaming : Succeeded
+    Connecting --> Scanning : Failed
 
     Streaming --> Streaming : GET_STATUS (Poll)
     Streaming --> Disconnecting : DISCONNECT_WIRELESS_DISPLAY
 
-    Disconnecting --> Initialized : Disconnect Complete
+    Disconnecting --> Initialized : Graceful disconnect
 ```
 
 
