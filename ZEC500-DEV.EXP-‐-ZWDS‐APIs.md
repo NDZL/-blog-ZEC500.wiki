@@ -49,11 +49,7 @@ Once the binding has been granted, any ZWDS API call must include a _token_, gen
 
 ---
 
-## API Template
 
-- Intent + Pending intent for result  TO BE DEVELOPED
-
----
 
 ## Expanded State Machine View
 
@@ -103,10 +99,22 @@ stateDiagram-v2
     Disconnecting --> Initialized : Disconnect Complete
 ```
 
+The key steps to work with these APIs are summarized in the following lines:
+- Initialize the service and start the display search
+- Collect the available displays by calling the GET_AVAILABLE_DISPLAYS periodically
+  - Each returned item includes an available WIFI MAC ADDRESS and a DISPLAY NAME.
+  - To connect to a specific display, the Connect API needs the WIFI MAC ADDRESS; however, users want to select a display by their NAME.
+  - Your business logic needs to allow for a display NAME entry/scan, then you'll need to match such a NAME to its WIFI MAC ADDRESS.
+
+   Here is an example of target display to connect, showing a QRCode of the display name. That QRCode will be scanned by the connecting app, which in turn will finally invoke the CONNECT API to complete the wireless connection.
 
 
 
 ---
+## API Template
+
+- Intent + Pending intent for result  TO BE DEVELOPED
+
 
 ---
 
@@ -123,6 +131,8 @@ stateDiagram-v2
 6. Resource Finalization: Always place `DISCONNECT_WIRELESS_DISPLAY` inside `finally` blocks or equivalent to avoid orphaned sessions.
 
 ---
+
+
 
 ## Error Handling Matrix
 
