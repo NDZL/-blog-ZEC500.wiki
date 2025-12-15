@@ -90,8 +90,8 @@ stateDiagram-v2
     
     Connecting --> Streaming : Connection Succeeded
     note right of Connecting
-        Connection handle created
-        STOP_WIRELESS_D._SCAN can be called
+        Connection created
+        STOP_W._D._SCAN can be called
     end note
     
     Connecting --> Scanning : Connection Failed
