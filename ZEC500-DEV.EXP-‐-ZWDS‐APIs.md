@@ -131,14 +131,14 @@ Also, let's compare that API documentation with the actual code implementation
 
 - The API defines the Intent action (e.g. `new Intent("com.zebra.wirelessdeveloperservice.action.START_WIRELESS_DISPLAY_SCAN");`)
 - The target package name is always `intent.setPackage(WIRELESS_DEV_SERVICE_PACKAGE);`, where `WIRELESS_DEV_SERVICE_PACKAGE = "com.zebra.wirelessdeveloperservice";`
-- Then define the result that will be returned, as a pending intent
+- Then define the result that will be returned, as a pending intent and add it to the intent to be sent
 
   <img width="603" height="138" alt="image" src="https://github.com/user-attachments/assets/939e686a-78c0-4fee-b0b8-2f1bc78414a6" />
 - Manage the secure token, if needed, as explained at the beginning of this blog
    <img width="604" height="80" alt="image" src="https://github.com/user-attachments/assets/bab06b0c-cca7-4c0d-9d9c-8054fb2a65b7" />
+- Finally, broadcast the intent as `sendBroadcast(intent);`
 
-
-
+Act similarly for the other APIs.
 
  
 
